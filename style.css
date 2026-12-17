@@ -1,0 +1,218 @@
+@font-face {
+  font-family: "Berkshire Swash";
+  src: url("assets/BerkshireSwash-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #f9edcf;
+  background: #091f20;
+}
+
+html {
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 22% 38%, #1e4a39 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 0%, #284435 0%, transparent 48%),
+    #0b2425;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.74fr) minmax(0, 1.62fr);
+  align-items: center;
+  gap: clamp(2rem, 5.6vw, 5.5rem);
+  width: min(100% - 6vw, 86rem);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 3rem 1.5vw 2rem;
+}
+
+.intro {
+  min-width: 0;
+  padding-bottom: 1.25rem;
+}
+
+.dates {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.89rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #edce93;
+}
+
+.dates::before {
+  content: "";
+  width: 1.45rem;
+  height: 1px;
+  background-color: #c49b5b;
+}
+
+h1 {
+  margin: 0;
+  color: #ffdf99;
+  font: 400 clamp(2.7rem, 4.09vw, 3.85rem)/1.08 "Berkshire Swash", Georgia, serif;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 6px #091f20;
+}
+
+.description {
+  max-width: 27ch;
+  margin: 1rem 0 1.65rem;
+  color: #e8e2d0;
+  font-size: clamp(1rem, 1.3vw, 1.19rem);
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.15rem;
+  padding: 0.75rem 1.3rem;
+  border: 1px solid #fff1c9;
+  border-radius: 0.4rem;
+  color: #22291d;
+  background: linear-gradient(160deg, #ffebb8, #ddb171);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0.45rem 1.3rem #081d20a0;
+}
+
+.download:hover {
+  background: #ffebb8;
+}
+
+a:focus-visible {
+  outline: 2px solid #fff1c9;
+  outline-offset: 5px;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.05rem 0 0;
+  font-size: 0.9rem;
+  color: #ddd9c4;
+}
+
+.details a {
+  color: #f7d796;
+  text-underline-offset: 0.2em;
+}
+
+.printing {
+  max-width: 29ch;
+  margin: 1.7rem 0 0;
+  padding-top: 1.05rem;
+  border-top: 1px solid #be9d6473;
+  color: #e7e1cd;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.printing strong {
+  color: #f9ebc9;
+  font-weight: 600;
+}
+
+.calendar {
+  margin: 0;
+  text-align: center;
+}
+
+.calendar a {
+  display: block;
+  padding: clamp(0.38rem, 0.75vw, 0.7rem);
+  border: 1px solid #b88b51;
+  border-radius: 0.48rem;
+  background: #142f29;
+  box-shadow: 0 1.35rem 3.4rem #051914c0, 0 0 0 1px #e9c68734 inset;
+}
+
+.calendar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.12rem;
+}
+
+.calendar figcaption {
+  margin-top: 0.75rem;
+  color: #e3cb99;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 850px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    width: min(100% - 2rem, 42rem);
+    min-height: auto;
+    padding: 2.65rem 0 1.75rem;
+  }
+
+  .intro {
+    padding: 0;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 8.25vw, 4rem);
+  }
+
+  .printing {
+    max-width: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .page {
+    padding-top: 1.9rem;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .page {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .intro, .calendar figcaption {
+    display: none;
+  }
+
+  .calendar a {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
