@@ -268,3 +268,54 @@ a:focus-visible {
     display: none;
   }
 }
+
+.printing a {
+  display: block;
+  width: fit-content;
+  margin-top: 0.55rem;
+  color: #f7d796;
+  text-underline-offset: 0.2em;
+}
+
+.print-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(1.1rem, 4vw, 3.5rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.print-guide h2 {
+  margin-bottom: 0.9rem;
+}
+
+.print-guide p,
+.print-guide ol {
+  color: #e8e2d0;
+  line-height: 1.58;
+}
+
+.print-guide a {
+  color: #f7d796;
+  text-underline-offset: 0.2em;
+}
+
+.print-guide ol {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.print-guide li + li {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 660px) {
+  .print-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .print-guide {
+    display: none;
+  }
+}
